@@ -1,7 +1,9 @@
-import { ERC20 } from "generated";
-import type { Account } from "generated";
+import { indexer } from "envio";
+import type { Account } from "envio";
 
-ERC20.Transfer.handler(async ({ event, context }) => {
+indexer.onEvent(
+  { contract: "ERC20", event: "Transfer" },
+  async ({ event, context }) => {
   let senderAccount = await context.Account.get(event.params.from.toString());
 
   if (senderAccount === undefined) {
@@ -40,4 +42,5 @@ ERC20.Transfer.handler(async ({ event, context }) => {
 
     context.Account.set(accountObject);
   }
-});
+}
+);

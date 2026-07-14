@@ -6,7 +6,7 @@ chains:
     start_block: 41016151
     rpc:
       url: https://mainnet-preconf.base.org/
-      for: live
+      for: realtime
     contracts:
       - name: ERC20
         address: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
